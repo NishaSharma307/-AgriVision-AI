@@ -189,5 +189,20 @@ if st.button("Analyze Soil"):
         st.info("Phosphorus level is low.")
     if potassium < 20:
         st.info("Potassium level is low.")
+    st.subheader("🌿 Fertilizer Recommendation")
 
+    if nitrogen < 30:
+        st.info("Nitrogen is low. Consider a nitrogen-rich fertilizer.")
+
+    if phosphorus < 20:
+        st.info("Phosphorus is low. Consider a phosphorus-rich fertilizer.")
+
+    if potassium < 20:
+        st.info("Potassium is low. Consider a potassium-rich fertilizer.")
+
+    if nitrogen >= 30 and phosphorus >= 20 and potassium >= 20:
+        st.success("NPK levels are within the demo's normal range.")
+
+    if soil_ph < 5.5 or soil_ph > 7.5:
+        st.warning("Check soil pH before selecting any fertilizer.")
     st.caption("Demo analysis based on simple rules, not a laboratory soil test.")
