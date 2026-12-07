@@ -160,3 +160,34 @@ st.markdown("---")
 st.caption(
     "AgriVision AI | Smart Agriculture Project"
 )
+# Soil Analysis System
+st.markdown("---")
+st.header("🧪 Soil Analysis System")
+
+soil_ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=6.5)
+nitrogen = st.number_input("Nitrogen (N)", min_value=0, value=50)
+phosphorus = st.number_input("Phosphorus (P)", min_value=0, value=40)
+potassium = st.number_input("Potassium (K)", min_value=0, value=40)
+
+if st.button("Analyze Soil"):
+    st.subheader("Soil Analysis Result")
+
+    if soil_ph < 5.5:
+        st.warning("Soil is acidic.")
+    elif soil_ph > 7.5:
+        st.warning("Soil is alkaline.")
+    else:
+        st.success("Soil pH is in a suitable range.")
+
+    st.write("Nitrogen:", nitrogen)
+    st.write("Phosphorus:", phosphorus)
+    st.write("Potassium:", potassium)
+
+    if nitrogen < 30:
+        st.info("Nitrogen level is low.")
+    if phosphorus < 20:
+        st.info("Phosphorus level is low.")
+    if potassium < 20:
+        st.info("Potassium level is low.")
+
+    st.caption("Demo analysis based on simple rules, not a laboratory soil test.")
