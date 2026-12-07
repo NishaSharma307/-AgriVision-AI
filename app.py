@@ -70,3 +70,4 @@ st.caption("Note: Graphs use sample demonstration data.")
 
 st.markdown("---")
 st.caption("AgriVision AI | Smart Agriculture Project")
+
