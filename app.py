@@ -7,7 +7,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# Main Dashboard
 st.title("🌱 AgriVision AI")
 st.subheader("Smart Crop Health & Yield Prediction System")
 
@@ -50,7 +49,7 @@ temperature = st.number_input(
     value=30
 )
 
-# Prediction
+# Crop Health and Yield Prediction
 if st.button("Analyze Crop"):
 
     if ndvi >= 0.70:
@@ -65,7 +64,6 @@ if st.button("Analyze Crop"):
         status = "Needs Attention ⚠️"
         factor = 0.6
 
-    # Demonstration yield rates (quintals per acre)
     yield_rates = {
         "Wheat": 18,
         "Rice": 22,
@@ -78,7 +76,6 @@ if st.button("Analyze Crop"):
     )
 
     st.header("📊 Prediction Results")
-
     st.success(status)
 
     st.write("Selected Crop:", crop)
@@ -94,9 +91,43 @@ if st.button("Analyze Crop"):
         f"{estimated_yield:.2f} Quintals"
     )
 
+    st.info("Yield is a demonstration estimate.")
+
+# Weather Based Crop Recommendation
+st.markdown("---")
+
+st.header("🌦️ Weather-Based Crop Recommendation")
+
+st.write(
+    "Get crop suggestions based on rainfall "
+    "and temperature."
+)
+
+if st.button("Recommend Suitable Crop"):
+
+    if rainfall >= 100 and temperature >= 25:
+        recommendation = "Rice 🌾"
+
+    elif rainfall >= 50 and temperature < 30:
+        recommendation = "Wheat 🌱"
+
+    elif rainfall >= 40 and temperature >= 25:
+        recommendation = "Maize 🌽"
+
+    elif temperature >= 30:
+        recommendation = "Cotton 🌿"
+
+    else:
+        recommendation = "More weather information needed."
+
+    st.success(
+        f"Suggested Crop: {recommendation}"
+    )
+
     st.info(
-        "Yield is a demonstration estimate, "
-        "not a validated agricultural prediction."
+        "This is a rule-based demonstration. "
+        "Actual crop suitability also depends on soil, "
+        "season, irrigation and local conditions."
     )
 
 # Farm Data Visualization
@@ -111,11 +142,13 @@ farm_data = pd.DataFrame({
 })
 
 st.subheader("🌱 Crop Health Graph")
+
 st.bar_chart(
     farm_data.set_index("Farm")["NDVI"]
 )
 
 st.subheader("🌧️ Rainfall Comparison")
+
 st.bar_chart(
     farm_data.set_index("Farm")["Rainfall"]
 )
