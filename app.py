@@ -206,3 +206,16 @@ if st.button("Analyze Soil"):
     if soil_ph < 5.5 or soil_ph > 7.5:
         st.warning("Check soil pH before selecting any fertilizer.")
     st.caption("Demo analysis based on simple rules, not a laboratory soil test.")
+# Crop Leaf Image Upload
+st.markdown("---")
+st.header("🍃 Crop Disease Detection")
+
+uploaded_leaf = st.file_uploader(
+    "Upload Crop Leaf Image",
+    type=["jpg", "jpeg", "png"]
+)
+
+if uploaded_leaf is not None:
+    st.image(uploaded_leaf, caption="Uploaded Crop Leaf", use_container_width=True)
+    st.success("Leaf image uploaded successfully!")
+    st.info("Image upload is working. Disease identification requires a trained ML model.")
